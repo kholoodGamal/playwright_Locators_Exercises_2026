@@ -4,6 +4,21 @@ const siteURL = "https://www.tutorialspoint.com/selenium/practice/text-box.php";
 const expectedImpressiveMessage = "You have checked Impressive";
 const expectedClickingMessage = "You have done a dynamic click";
 
+test.beforeAll(async () => {
+    console.log("Before all tests");
+});
+
+test.afterAll(async () => {
+    console.log("After all tests");
+});
+
+test.beforeEach(async({}, testInfo) => {
+    console.log("Before each test", testInfo.title);
+});
+
+test.afterEach(async({}, testInfo) => {
+    console.log("After each test", testInfo.title);
+});
 
 test("TASK 103:should message be visible after check impressive", async ({ page }) => {
     await page.goto(siteURL);
@@ -152,6 +167,7 @@ test("TASK 111:should select Haskell from the auto complete dropdown", async({pa
     await page.goto(siteURL);
     await page.getByRole('button', { name: ' Widgets'}).click();
     await page.getByRole('link', { name: ' Auto Complete'}).click();
+    await page.selectOption
 
     await page.locator('#tags').fill('a');
     await page.getByText('Haskell').click();
